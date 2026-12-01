@@ -163,29 +163,46 @@ struct DesktopWidgetView: View {
                     .foregroundStyle(Design.Pulse.text)
             }
             Spacer(minLength: 0)
-            refreshButton
+            HStack(spacing: 6) {
+                hideButton
+                refreshButton
+            }
         }
     }
 
     private var refreshButton: some View {
         Button { model.refresh(force: true, reason: "desktop") } label: {
-            Group {
+            circle {
                 if model.isRefreshing {
                     ProgressView().controlSize(.small).tint(Design.Pulse.button)
                 } else {
                     Image(systemName: "arrow.clockwise").font(.system(size: 13, weight: .semibold))
                 }
             }
-            .frame(width: 31, height: 31)
-            .foregroundStyle(Design.Pulse.button)
-            .background(Circle().fill(Color.white.opacity(0.055)))
-            .overlay(Circle().strokeBorder(Color.white.opacity(0.11), lineWidth: 1))
-            .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .disabled(!model.isConfigured || model.isRefreshing)
         .help("Refresh now")
         .accessibilityLabel("Refresh now")
+    }
+
+    /// Turns Model Pulse off; the panel's Show widget button brings it back.
+    private var hideButton: some View {
+        Button { model.desktopWidgetEnabled = false } label: {
+            circle { Image(systemName: "eye.slash").font(.system(size: 12, weight: .semibold)) }
+        }
+        .buttonStyle(.plain)
+        .help("Hide Model Pulse. Show it again with Show widget in the Motas menu.")
+        .accessibilityLabel("Hide Model Pulse")
+    }
+
+    private func circle<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        content()
+            .frame(width: 31, height: 31)
+            .foregroundStyle(Design.Pulse.button)
+            .background(Circle().fill(Color.white.opacity(0.055)))
+            .overlay(Circle().strokeBorder(Color.white.opacity(0.11), lineWidth: 1))
+            .contentShape(Circle())
     }
 
     private var grid: some View {

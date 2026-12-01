@@ -21,7 +21,8 @@ accounts Orca manages. Pick any mix of sources.
 - **Panel:** compact pool cards, then proxy → provider → account rows with
   every window (5-hour, weekly, 30-day…), remaining %, reset time and notes.
 - **Model Pulse:** a native desktop widget with pool cards, per-account meters
-  and LIVE / CHECK / OFF cards for unmetered providers.
+  and LIVE / CHECK / OFF cards for unmetered providers. Hide it with the eye
+  button on the widget, and bring it back with **Show widget** in the panel.
 - **WidgetKit widget** with the saved headline and the other measured pools.
 - **7-day history** chart, one line per pool.
 - **Notifications:** pool low, pool exhausted or available again, proxy down or

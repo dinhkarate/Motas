@@ -137,7 +137,7 @@ final class DesktopWidgetController {
         lock.target = self
         lock.state = model.desktopWidgetLocked ? .on : .off
         menu.addItem(lock)
-        let hide = NSMenuItem(title: "Hide", action: #selector(hide), keyEquivalent: "")
+        let hide = NSMenuItem(title: "Hide Model Pulse", action: #selector(hide), keyEquivalent: "")
         hide.target = self
         menu.addItem(hide)
         menu.addItem(.separator())

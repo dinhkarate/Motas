@@ -233,10 +233,11 @@ public struct PanelView: View {
         HStack(spacing: 2) {
             FooterButton("History", symbol: "chart.xyaxis.line") { open("history") }
             FooterButton("Settings", symbol: "gearshape") { open("settings") }.keyboardShortcut(",")
-            FooterButton("Desktop", symbol: model.desktopWidgetEnabled ? "rectangle.on.rectangle.fill" : "rectangle.on.rectangle") {
+            FooterButton(model.desktopWidgetEnabled ? "Hide widget" : "Show widget",
+                         symbol: model.desktopWidgetEnabled ? "eye.slash" : "eye") {
                 model.desktopWidgetEnabled.toggle()
             }
-            .help(model.desktopWidgetEnabled ? "Hide Model Pulse" : "Show Model Pulse on the desktop")
+            .help(model.desktopWidgetEnabled ? "Hide Model Pulse from the desktop" : "Show Model Pulse on the desktop")
             Spacer()
             FooterButton("Quit", symbol: "power", showsTitle: false) { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
         }
