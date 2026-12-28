@@ -16,8 +16,8 @@ accounts Orca manages. Pick any mix of sources.
 
 <p align="center"><sub>Demo data from an anonymized capture. <a href="https://github.com/dinhkarate/Motas/releases/download/v0.4.0/motas-demo.mp4">MP4</a></sub></p>
 
-- **Menu bar:** the headline pool's reserve, e.g. `Codex 51%`, a gauge for the
-  next pool, and a warning sign for actionable problems.
+- **Menu bar:** a compact gauge for the headline pool and the next one, the
+  headline's reserve, e.g. `51%`, and a dot for actionable problems.
 - **Panel:** compact pool cards, then proxy → provider → account rows with
   every window (5-hour, weekly, 30-day…), remaining %, reset time and notes.
 - **Model Pulse:** a native desktop widget with pool cards, per-account meters
