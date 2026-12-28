@@ -7,8 +7,9 @@ import SwiftUI
 // MARK: Menu bar
 
 /// Menu bar label: a two-bar gauge (the headline and the next pool) plus the
-/// headline as text. Drawn with AppKit into a template NSImage — a MenuBarExtra label
-/// must stay a plain Image/Text (ImageRenderer there crashes).
+/// headline's percentage; the pool's name is in the panel and the accessibility label.
+/// Drawn with AppKit into a template NSImage — a MenuBarExtra label must stay a plain
+/// Image/Text (ImageRenderer there crashes).
 public struct MenuBarLabel: View {
     @ObservedObject var model: AppModel
     @Environment(\.openWindow) private var openWindow
@@ -22,18 +23,27 @@ public struct MenuBarLabel: View {
                 Image(systemName: "key.fill").font(.system(size: 12, weight: .semibold))
             } else if model.isConfigured, !gauge.isEmpty {
                 Image(nsImage: MenuBarGauge.image(top: gauge.first?.reserve, bottom: gauge.dropFirst().first?.reserve,
-                                                  dimmed: dimmed(gauge.first)))
+                                                  dimmed: dimmed(gauge.first), warning: hasActionableProblem))
             }
             if !model.isConfigured || gauge.isEmpty {
                 Text("Motas")
             } else if let pool = gauge.first {
-                Text("\(hasActionableProblem ? "⚠︎ " : "")\(pool.title) \(pool.reserve.map(Design.percentWhole) ?? "—")")
+                Text(pool.reserve.map(Design.percentWhole) ?? "—")
                     .monospacedDigit()
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText(gauge.first))
         .onReceive(NotificationCenter.default.publisher(for: .motasOpenSettings)) { _ in
             WindowPresenter.show("settings", using: openWindow)
         }
+    }
+
+    private func accessibilityText(_ pool: PoolSummary?) -> String {
+        if model.needsKeychainAccess { return "Motas: Keychain access needed" }
+        guard model.isConfigured, let pool else { return "Motas" }
+        let text = "Motas: \(pool.title) \(pool.reserve.map(Design.percentWhole) ?? "—")"
+        return hasActionableProblem ? text + ", needs attention" : text
     }
 
     /// The headline's measured accounts are all stale, or it has no reserve.
@@ -52,7 +62,8 @@ public struct MenuBarLabel: View {
 
 enum MenuBarGauge {
     /// 18×18 template: top bar 6pt, bottom bar 4pt, 15pt wide, filled by what is left.
-    static func image(top: Double?, bottom: Double?, dimmed: Bool) -> NSImage {
+    /// `warning` adds a badge dot at the top right, cut out of the top bar.
+    static func image(top: Double?, bottom: Double?, dimmed: Bool, warning: Bool = false) -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { _ in
             let alpha: CGFloat = dimmed ? 0.55 : 1
             func bar(y: CGFloat, height: CGFloat, fraction: Double?) {
@@ -66,6 +77,13 @@ enum MenuBarGauge {
             }
             bar(y: 3, height: 6, fraction: top)
             bar(y: 11, height: 4, fraction: bottom ?? top)
+            if warning {
+                NSGraphicsContext.current?.compositingOperation = .clear
+                NSBezierPath(ovalIn: NSRect(x: 10.5, y: -1, width: 8, height: 8)).fill()
+                NSGraphicsContext.current?.compositingOperation = .sourceOver
+                NSColor.black.setFill()
+                NSBezierPath(ovalIn: NSRect(x: 12, y: 0.5, width: 5, height: 5)).fill()
+            }
             return true
         }
         image.isTemplate = true
