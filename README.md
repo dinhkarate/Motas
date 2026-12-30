@@ -65,10 +65,11 @@ numbers — never a secret.
 ## Install
 
 ```bash
-brew install --cask --no-quarantine dinhkarate/motas/motas
+brew install --cask dinhkarate/motas/motas
 ```
 
-Motas is not notarized, hence `--no-quarantine`.
+Motas is ad-hoc signed, not notarized. If macOS blocks the first launch, open
+System Settings → Privacy & Security and click **Open Anyway**.
 
 ## Build from source
 

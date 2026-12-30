@@ -20,8 +20,8 @@ cask "motas" do
   ]
 
   caveats <<~EOS
-    Motas is ad-hoc signed, not notarized. Install with:
-      brew install --cask --no-quarantine dinhkarate/motas/motas
+    Motas is ad-hoc signed, not notarized. If macOS blocks the first launch,
+    open System Settings → Privacy & Security and click Open Anyway.
     After each update macOS asks once to let Motas read its proxy
     credentials from Keychain: open the menu bar panel, click Allow…,
     then choose Always Allow.
